@@ -9,7 +9,7 @@ export default function TermsPage() {
         <div className="s-bar"><Link href="/" className="s-back">‹ Home</Link></div>
 
         <h1 className="s-title">Terms of Use</h1>
-        <p className="s-sub">Effective date: June 14, 2026</p>
+        <p className="s-sub">Effective date: December 27, 2026</p>
 
         <div className="s-legal">
           <section>

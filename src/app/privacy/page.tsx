@@ -9,7 +9,7 @@ export default function PrivacyPage() {
         <div className="s-bar"><Link href="/" className="s-back">‹ Home</Link></div>
 
         <h1 className="s-title">Privacy Policy</h1>
-        <p className="s-sub">Effective date: June 14, 2026</p>
+        <p className="s-sub">Effective date: December 27, 2026</p>
 
         <div className="s-legal">
           <section>
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2>4. Children's Privacy (COPPA)</h2>
-            <p>SATisfied is designed for students, including minors. We do not knowingly collect personal information from children under 13 without verified parental consent. If you are under 13, please have a parent or guardian create an account and manage your subscription on your behalf, or use the guest (no-account) mode. If we discover we have inadvertently collected personal data from a child under 13 without consent, we will delete it promptly. Parents may call or text us at <span>(424) 216-8055</span> to request deletion.</p>
+            <p>SATisfied is designed for students, including minors. We do not knowingly collect personal information from children under 13 without verified parental consent. If you are under 13, please have a parent or guardian create an account and manage your subscription on your behalf. Guest mode lets you view the website without an account, but playing requires an account. If we discover we have inadvertently collected personal data from a child under 13 without consent, we will delete it promptly. Parents may call or text us at <span>(424) 216-8055</span> to request deletion.</p>
           </section>
 
           <section>
