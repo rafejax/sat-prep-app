@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { getSession, AuthUser } from "@/lib/auth";
+import { getSession, authHeader, AuthUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
 type SubStatus = "active" | "trialing" | "canceled" | "inactive" | null;
@@ -45,8 +45,7 @@ export default function SubscriptionPage() {
     try {
       const res  = await fetch("/api/stripe/checkout", {
         method:  "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id, email: user.email, displayName: user.displayName }),
+        headers: await authHeader(),
       });
       const data = await res.json();
       if (data.url) window.location.href = data.url;
@@ -63,8 +62,7 @@ export default function SubscriptionPage() {
     try {
       const res  = await fetch("/api/stripe/portal", {
         method:  "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user.id }),
+        headers: await authHeader(),
       });
       const data = await res.json();
       if (data.url) window.location.href = data.url;

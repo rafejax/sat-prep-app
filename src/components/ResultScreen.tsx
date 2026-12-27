@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { authHeader } from "@/lib/auth";
 
 type Props = {
   playerName: string;
@@ -9,7 +10,6 @@ type Props = {
   correctCount: number;
   date: string;
   mode: "PSAT" | "SAT";
-  userId?: string;
   alreadySubmitted: boolean;
   onSubmitted: () => void;
   onViewLeaderboard: () => void;
@@ -23,13 +23,12 @@ export default function ResultScreen({
   correctCount,
   date,
   mode,
-  userId,
   alreadySubmitted,
   onSubmitted,
   onViewLeaderboard,
   onReplay,
 }: Props) {
-  const [submitStatus, setSubmitStatus] = useState<"pending" | "done" | "error">(
+  const [submitStatus, setSubmitStatus] = useState<"pending" | "done" | "duplicate" | "error">(
     alreadySubmitted ? "done" : "pending"
   );
   const submitted = useRef(false);
@@ -40,20 +39,19 @@ export default function ResultScreen({
     if (alreadySubmitted || submitted.current) return;
     submitted.current = true;
 
-    fetch("/api/leaderboard", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ player_name: playerName, score, mode, user_id: userId ?? null }),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Save failed");
-        setSubmitStatus("done");
-        onSubmitted();
-      })
-      .catch(() => {
-        setSubmitStatus("error");
-        onSubmitted();
+    async function save() {
+      const res = await fetch("/api/leaderboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(await authHeader()) },
+        body: JSON.stringify({ player_name: playerName, score, mode }),
       });
+      // 409 means today's score for this board is already on the leaderboard
+      if (!res.ok && res.status !== 409) throw new Error("Save failed");
+      setSubmitStatus(res.status === 409 ? "duplicate" : "done");
+      onSubmitted();
+    }
+    // A failed save is not marked as submitted, so it is tried again on the next visit
+    save().catch(() => setSubmitStatus("error"));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -71,8 +69,8 @@ export default function ResultScreen({
       <p className="s-note">
         {submitStatus === "pending" && "Saving score…"}
         {submitStatus === "done" && !wasSubmitted && "Score added to your leaderboard total."}
-        {submitStatus === "done" && wasSubmitted && "Score already submitted for today."}
-        {submitStatus === "error" && "Could not save score (check connection)."}
+        {(submitStatus === "duplicate" || (submitStatus === "done" && wasSubmitted)) && "Score already submitted for today."}
+        {submitStatus === "error" && "Could not save your score. Open this board again to retry."}
       </p>
       <div className="mt-6">
         <button onClick={onViewLeaderboard} className="s-btn">View Leaderboard</button>

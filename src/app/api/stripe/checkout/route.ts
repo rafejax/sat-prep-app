@@ -1,17 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe, PRICE_ID, APP_URL } from "@/lib/stripe";
 import { createClient } from "@supabase/supabase-js";
+import { getRequestUser } from "@/lib/server-auth";
 
 export async function POST(req: NextRequest) {
   if (!stripe || !PRICE_ID) {
     return NextResponse.json({ error: "Stripe not configured" }, { status: 503 });
   }
 
-  const { userId, email, displayName } = await req.json();
-
-  if (!userId || !email) {
-    return NextResponse.json({ error: "userId and email required" }, { status: 400 });
-  }
+  // The account is taken from the sign-in, so nobody can act for another user
+  const auth = await getRequestUser(req);
+  if (!auth?.user.email) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+  const userId      = auth.user.id;
+  const email       = auth.user.email;
+  const displayName = auth.user.user_metadata?.display_name as string | undefined;
 
   // Find or create Stripe customer
   const supabaseUrl  = process.env.NEXT_PUBLIC_SUPABASE_URL;

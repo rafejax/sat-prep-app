@@ -255,7 +255,7 @@ function GameSection({ mode, user, subscribed, onBack, onGoLeaderboard, onShowAu
         playerName={playerName} score={score} maxScore={MAX_SCORE}
         correctCount={Object.values(answered).filter((a) => a === "correct").length}
         date={longDate()}
-        mode={mode} userId={user?.id} alreadySubmitted={submitted}
+        mode={mode} alreadySubmitted={submitted}
         onSubmitted={handleSubmitted}
         onViewLeaderboard={onGoLeaderboard}
         onReplay={handleReplay}

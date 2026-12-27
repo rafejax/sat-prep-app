@@ -13,6 +13,9 @@ CREATE TABLE IF NOT EXISTS leaderboard (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Scores are added by the website's server only (see supabase-security.sql)
+ALTER TABLE leaderboard ADD COLUMN IF NOT EXISTS user_id UUID;
+
 -- Add mode column if table already exists without it
 ALTER TABLE leaderboard ADD COLUMN IF NOT EXISTS mode TEXT NOT NULL DEFAULT 'SAT';
 
@@ -27,11 +30,6 @@ DO $$ BEGIN
     SELECT 1 FROM pg_policies WHERE tablename = 'leaderboard' AND policyname = 'Anyone can read leaderboard'
   ) THEN
     CREATE POLICY "Anyone can read leaderboard" ON leaderboard FOR SELECT USING (true);
-  END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies WHERE tablename = 'leaderboard' AND policyname = 'Anyone can insert scores'
-  ) THEN
-    CREATE POLICY "Anyone can insert scores" ON leaderboard FOR INSERT WITH CHECK (true);
   END IF;
 END $$;
 
@@ -58,11 +56,6 @@ DO $$ BEGIN
     SELECT 1 FROM pg_policies WHERE tablename = 'profiles' AND policyname = 'Users can read own profile'
   ) THEN
     CREATE POLICY "Users can read own profile" ON profiles FOR SELECT USING (auth.uid() = id);
-  END IF;
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_policies WHERE tablename = 'profiles' AND policyname = 'Users can update own profile'
-  ) THEN
-    CREATE POLICY "Users can update own profile" ON profiles FOR UPDATE USING (auth.uid() = id);
   END IF;
 END $$;
 

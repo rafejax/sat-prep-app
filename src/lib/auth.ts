@@ -30,6 +30,12 @@ export async function forgotPassword(email: string, redirectTo: string) {
   if (error) throw error;
 }
 
+/** Header that lets our server routes confirm who is signed in. */
+export async function authHeader(): Promise<Record<string, string>> {
+  const token = supabase ? (await supabase.auth.getSession()).data.session?.access_token : undefined;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 export async function signOut() {
   if (!supabase) return;
   await supabase.auth.signOut();

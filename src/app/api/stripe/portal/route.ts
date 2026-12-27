@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe, APP_URL } from "@/lib/stripe";
 import { createClient } from "@supabase/supabase-js";
+import { getRequestUser } from "@/lib/server-auth";
 
 export async function POST(req: NextRequest) {
   if (!stripe) {
     return NextResponse.json({ error: "Stripe not configured" }, { status: 503 });
   }
 
-  const { userId } = await req.json();
-  if (!userId) {
-    return NextResponse.json({ error: "userId required" }, { status: 400 });
-  }
+  const auth = await getRequestUser(req);
+  if (!auth) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+  const userId = auth.user.id;
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceKey  = process.env.SUPABASE_SERVICE_ROLE_KEY;
