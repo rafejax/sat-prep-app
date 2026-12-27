@@ -116,4 +116,11 @@ body:has(.s-tabs) footer {
 
   .s-overlay { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg); }
   .s-spinner { width: 24px; height: 24px; margin: 64px auto; border-radius: 50%; border: 2px solid var(--blue); border-top-color: transparent; animation: spin 1s linear infinite; }
+
+  /* Computer screens: keep everything balanced around the centre column */
+  @media (min-width: 768px) {
+    /* The sound button lines up with the column's right edge, mirroring the name or Home link on the left */
+    .s-sound { right: calc(50% - 13rem + 20px); }
+    .s-card { text-align: center; }
+  }
 }
