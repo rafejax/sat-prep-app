@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg: #040410;
+  --dark: #000000;
+  --line: #1e2a4a;
+  --blue: #2563eb;
+  --sky: #60a5fa;
+  --lav: #a5b4fc;
+  --gold: #fbbf24;
+  --green: #4ade80;
+  --red: #f87171;
+  --soft: #c3c9da;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--font-plex), "Segoe UI", sans-serif;
+}
+
+/* Keeps the footer clear of the fixed bottom menu */
+body:has(.s-tabs) footer {
+  padding-bottom: 6.5rem;
+}
+
+@layer components {
+  .s-wrap { width: 100%; max-width: 26rem; margin: 0 auto; padding: 0 24px 32px; }
+  .s-wrap-wide { width: 100%; max-width: 42rem; margin: 0 auto; padding: 0 12px 32px; }
+
+  .s-bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding-right: 36px; font-size: 13px; color: var(--sky); }
+  .s-back { display: inline-block; padding: 8px 0; font-size: 14px; color: #fff; cursor: pointer; }
+  .s-sound { position: absolute; top: 18px; right: 20px; z-index: 30; padding: 4px; color: var(--sky); cursor: pointer; }
+  .s-sound svg { width: 22px; height: 22px; fill: currentColor; }
+
+  .s-logo { display: flex; flex-direction: column; align-items: center; }
+  .s-logo svg { width: 48px; height: 36px; fill: var(--gold); }
+  .s-logo span { font-size: 42px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.15; }
+  .s-logo b { color: var(--gold); }
+
+  .s-title { text-align: center; font-size: 32px; font-weight: 700; letter-spacing: -1px; line-height: 1.2; padding: 20px 0 6px; }
+  .s-sub { text-align: center; font-size: 14px; color: var(--soft); line-height: 1.6; margin-bottom: 20px; }
+  .s-note { text-align: center; font-size: 12px; color: var(--soft); line-height: 1.6; margin-top: 14px; }
+  .s-note a, .s-note button { color: var(--sky); cursor: pointer; }
+  .s-message { border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+
+  .s-card { display: block; width: 100%; text-align: left; border: 3px solid currentColor; border-radius: 14px; padding: 16px 20px; margin-top: 16px; cursor: pointer; transition: background-color 0.15s; }
+  button.s-card:hover { background: rgba(255, 255, 255, 0.04); }
+  .s-card strong { display: block; font-size: 32px; font-weight: 700; letter-spacing: -1px; line-height: 1.2; }
+  .s-card small { display: block; font-size: 13px; }
+
+  .s-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 12px; }
+  .s-track i { height: 7px; border-radius: 2px; border: 1.5px solid currentColor; }
+  .s-track i.on { background: currentColor; }
+
+  .s-btn { display: block; width: 100%; text-align: center; border: 3px solid var(--blue); background: var(--blue); color: #fff; border-radius: 12px; padding: 13px; margin-top: 12px; font-weight: 700; font-size: 15px; cursor: pointer; transition: filter 0.15s; }
+  .s-btn:hover { filter: brightness(1.12); }
+  .s-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .s-btn-line { background: transparent; border-color: var(--gold); color: var(--gold); }
+  .s-btn-gold { background: var(--gold); border-color: var(--gold); color: #040410; }
+
+  .s-field { display: block; width: 100%; background: var(--dark); border: 2px solid var(--line); border-radius: 10px; padding: 13px 14px; margin-bottom: 12px; color: #fff; font-size: 16px; outline: none; }
+  .s-field:focus { border-color: var(--blue); }
+  .s-field::placeholder { color: #7c86a8; }
+
+  .s-seg { display: flex; background: var(--dark); border: 1px solid var(--line); border-radius: 12px; padding: 5px; margin-bottom: 18px; }
+  .s-seg button { flex: 1; padding: 11px; border-radius: 9px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .s-seg button.on { background: var(--blue); }
+
+  .s-panel { background: var(--dark); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 14px; min-width: 0; }
+  .s-panel > h2 { background: var(--blue); font-size: 15px; font-weight: 700; padding: 13px 16px; }
+  .s-panel > div { padding: 14px 16px; }
+  .s-panel dt { font-size: 12px; color: var(--sky); margin-bottom: 3px; }
+  .s-panel dd { font-size: 15px; line-height: 1.8; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .s-panel dd:last-child { margin-bottom: 0; }
+
+  .s-ranks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s-ranks ol { padding: 8px 0; }
+  .s-ranks li { display: flex; align-items: baseline; gap: 6px; padding: 6px 10px; font-size: 12px; }
+  .s-ranks li i { font-style: normal; width: 16px; flex-shrink: 0; }
+  .s-ranks li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .s-ranks li b { font-weight: 400; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .s-empty { padding: 32px 10px; text-align: center; font-size: 12px; color: var(--soft); }
+
+  .s-score { text-align: center; font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 18px; }
+  .s-score b { display: block; font-size: 48px; line-height: 1.2; color: #fff; }
+  .s-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .s-board h2 { text-align: center; font-size: 18px; font-weight: 700; }
+  .s-tile { height: 68px; width: 100%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--blue); border-radius: 10px; font-size: 26px; font-weight: 700; color: var(--gold); cursor: pointer; transition: background-color 0.15s; }
+  .s-tile:hover:not(:disabled) { background: var(--blue); color: #fff; }
+  .s-tile:disabled { border-color: var(--line); color: #7c86a8; font-size: 15px; font-weight: 600; cursor: default; }
+
+  .s-timer { height: 6px; border-radius: 3px; background: var(--line); margin-bottom: 22px; overflow: hidden; }
+  .s-timer i { display: block; height: 100%; border-radius: 3px; transition: width 1s linear; }
+  .s-choice { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; border: 3px solid var(--blue); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  .s-choice b { color: var(--gold); }
+  .s-choice:disabled { cursor: default; border-color: var(--line); color: #7c86a8; }
+  .s-choice.ok:disabled { border-color: var(--green); color: #fff; }
+  .s-choice.no:disabled { border-color: var(--red); color: #fff; }
+
+  .s-faq { border-bottom: 1px solid var(--line); }
+  .s-faq > button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; text-align: left; font-size: 14px; line-height: 1.5; cursor: pointer; }
+  .s-faq > button span:last-child { color: var(--gold); font-size: 22px; transition: transform 0.2s; }
+  .s-faq > div { padding-bottom: 16px; font-size: 13px; line-height: 1.75; color: var(--soft); }
+  .s-faq a { color: var(--sky); text-decoration: underline; }
+
+  .s-legal h2 { font-size: 15px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+  .s-legal section { margin-bottom: 22px; font-size: 13px; line-height: 1.8; color: var(--soft); }
+  .s-legal a, .s-legal span { color: var(--sky); }
+
+  .s-tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--dark); border-top: 1px solid var(--line); }
+  .s-tabs > div { display: flex; max-width: 42rem; margin: 0 auto; padding: 10px 4px calc(12px + env(safe-area-inset-bottom)); }
+  .s-tabs button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: var(--sky); cursor: pointer; }
+  .s-tabs button.on { color: var(--gold); }
+  .s-tabs svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  .s-overlay { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg); }
+  .s-spinner { width: 24px; height: 24px; margin: 64px auto; border-radius: 50%; border: 2px solid var(--blue); border-top-color: transparent; animation: spin 1s linear infinite; }
 }

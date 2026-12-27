@@ -6,6 +6,8 @@ type Props = {
   playerName: string;
   score: number;
   maxScore: number;
+  correctCount: number;
+  date: string;
   mode: "PSAT" | "SAT";
   userId?: string;
   alreadySubmitted: boolean;
@@ -18,6 +20,8 @@ export default function ResultScreen({
   playerName,
   score,
   maxScore,
+  correctCount,
+  date,
   mode,
   userId,
   alreadySubmitted,
@@ -29,6 +33,8 @@ export default function ResultScreen({
     alreadySubmitted ? "done" : "pending"
   );
   const submitted = useRef(false);
+  // Remember how the screen was opened: the prop turns true as soon as this visit saves the score
+  const [wasSubmitted] = useState(alreadySubmitted);
 
   useEffect(() => {
     if (alreadySubmitted || submitted.current) return;
@@ -39,7 +45,8 @@ export default function ResultScreen({
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ player_name: playerName, score, mode, user_id: userId ?? null }),
     })
-      .then(() => {
+      .then((res) => {
+        if (!res.ok) throw new Error("Save failed");
         setSubmitStatus("done");
         onSubmitted();
       })
@@ -49,62 +56,27 @@ export default function ResultScreen({
       });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pct = Math.round((score / maxScore) * 100);
-  const emoji = pct >= 90 ? "🏆" : pct >= 70 ? "🎉" : pct >= 50 ? "👍" : "💪";
-  const grade =
-    pct >= 90 ? "Perfect!" : pct >= 70 ? "Great Job!" : pct >= 50 ? "Good Effort" : "Keep Practicing";
-
   return (
-    <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-      <div className="w-full max-w-md rounded-2xl border-2 border-blue-600 bg-[#070714] p-8 shadow-2xl shadow-blue-900/60">
-        <div className="mb-2 text-5xl">{emoji}</div>
-        <h2 className="mb-1 text-2xl font-black text-white">{grade}</h2>
-        <p className="mb-1 text-blue-400">{playerName}</p>
-        <span
-          className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold mb-6 ${
-            mode === "PSAT" ? "bg-indigo-700 text-white" : "bg-blue-700 text-white"
-          }`}
-        >
-          {mode}
-        </span>
-
-        <div className="mb-4 rounded-xl bg-blue-950/60 p-6">
-          <p className="text-sm text-blue-400 mb-1">Score</p>
-          <p className="text-5xl font-black text-yellow-400">{score.toLocaleString()}</p>
-          <p className="mt-1 text-sm text-blue-400 font-semibold">points</p>
-          <p className="mt-2 text-sm text-slate-400">
-            out of {maxScore.toLocaleString()} · {pct}%
-          </p>
-        </div>
-
-        <div className="mb-6 h-3 w-full overflow-hidden rounded-full bg-blue-950">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-500 to-yellow-400 transition-all duration-1000"
-            style={{ width: `${pct}%` }}
-          />
-        </div>
-
-        <p className="mb-5 text-xs text-slate-500">
-          {submitStatus === "pending" && "Saving score…"}
-          {submitStatus === "done" && !alreadySubmitted && "✓ Score added to your leaderboard total"}
-          {submitStatus === "done" && alreadySubmitted && "ℹ Score already submitted for today"}
-          {submitStatus === "error" && "Could not save score (check connection)"}
-        </p>
-
-        <div className="flex flex-col gap-3">
-          <button
-            onClick={onReplay}
-            className="w-full rounded-xl border border-blue-700 bg-blue-950/50 py-3 font-bold text-blue-300 transition hover:bg-blue-900/50"
-          >
-            Replay Board
-          </button>
-          <button
-            onClick={onViewLeaderboard}
-            className="w-full rounded-xl bg-blue-600 py-3 font-bold text-white transition hover:bg-blue-500"
-          >
-            View Leaderboard
-          </button>
-        </div>
+    <div className="s-wrap text-center">
+      <h1 className="s-title" style={{ paddingTop: 56 }}>Board complete</h1>
+      <p className="s-sub">{mode} · {date}</p>
+      <p className="text-7xl font-bold leading-tight tracking-tighter" style={{ color: "var(--gold)" }}>
+        {score.toLocaleString()}
+      </p>
+      <p className="s-sub">out of {maxScore.toLocaleString()} points</p>
+      <div className="s-track" style={{ color: "var(--gold)" }} aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < correctCount ? "on" : ""} />)}
+      </div>
+      <p className="s-note">{correctCount} of 10 correct</p>
+      <p className="s-note">
+        {submitStatus === "pending" && "Saving score…"}
+        {submitStatus === "done" && !wasSubmitted && "Score added to your leaderboard total."}
+        {submitStatus === "done" && wasSubmitted && "Score already submitted for today."}
+        {submitStatus === "error" && "Could not save score (check connection)."}
+      </p>
+      <div className="mt-6">
+        <button onClick={onViewLeaderboard} className="s-btn">View Leaderboard</button>
+        <button onClick={onReplay} className="s-btn s-btn-line">Replay Board</button>
       </div>
     </div>
   );

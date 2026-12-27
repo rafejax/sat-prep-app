@@ -47,7 +47,7 @@ const FAQS: FAQItem[] = [
     a: (
       <ol className="list-decimal space-y-1 pl-5">
         <li>Sign in to your account on SATisfied.</li>
-        <li>On the home screen, tap <strong>Manage plan</strong> next to your name, or go to <Link href="/subscription" className="text-blue-400 hover:text-blue-300 underline">satisfied.app/subscription</Link>.</li>
+        <li>On the home screen, tap <strong>Manage plan</strong>, or go to <Link href="/subscription" className="text-blue-400 hover:text-blue-300 underline">satisfied.app/subscription</Link>.</li>
         <li>Click <strong>Manage Billing / Cancel</strong>. You will be redirected to the Stripe billing portal.</li>
         <li>In the portal, click <strong>Cancel plan</strong> and confirm.</li>
         <li>Your access continues until the end of the current billing period — you will not be charged again after canceling.</li>
@@ -62,7 +62,7 @@ const FAQS: FAQItem[] = [
     q: "Can I change my display name or account info?",
     a: (
       <>
-        Go to your <Link href="/profile" className="text-blue-400 hover:text-blue-300 underline">Profile page</Link> by clicking <strong>Profile</strong> next to your name on the home screen. Your display name is permanent and cannot be changed after your account is created. Your email address also cannot be changed after signup.
+        Go to your <Link href="/profile" className="text-blue-400 hover:text-blue-300 underline">Profile page</Link> by clicking <strong>Profile</strong> on the home screen. Your display name is permanent and cannot be changed after your account is created. Your email address also cannot be changed after signup.
       </>
     ),
   },
@@ -83,18 +83,13 @@ const FAQS: FAQItem[] = [
 function FAQItem({ item }: { item: FAQItem }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-blue-900/40 last:border-0">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-white transition hover:text-blue-300"
-      >
+    <div className="s-faq">
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span>{item.q}</span>
-        <span className={`shrink-0 text-blue-500 transition-transform duration-200 ${open ? "rotate-45" : ""}`}>
-          ＋
-        </span>
+        <span className={open ? "rotate-45" : ""}>+</span>
       </button>
       {open && (
-        <div className="pb-4 text-sm leading-7 text-slate-400">
+        <div>
           {item.a}
         </div>
       )}
@@ -104,20 +99,12 @@ function FAQItem({ item }: { item: FAQItem }) {
 
 export default function FAQ() {
   return (
-    <div className="px-4 py-8">
-      <div className="mx-auto max-w-xl">
-        <h2 className="mb-1 text-2xl font-black text-white">FAQ</h2>
-        <p className="mb-6 text-sm text-slate-500">Frequently asked questions</p>
-        <div className="rounded-2xl border border-blue-900/40 bg-blue-950/10 px-5">
-          {FAQS.map((item) => (
-            <FAQItem key={item.q} item={item} />
-          ))}
-        </div>
-        <p className="mt-6 text-center text-xs text-slate-600">
-          Still have questions? Call or text{" "}
-          <span className="text-blue-500">(424) 216-8055</span>
-        </p>
-      </div>
+    <div className="s-wrap">
+      <h1 className="s-title" style={{ paddingTop: 40 }}>FAQ</h1>
+      {FAQS.map((item) => (
+        <FAQItem key={item.q} item={item} />
+      ))}
+      <p className="s-note">Still have questions? Call or text (424) 216-8055.</p>
     </div>
   );
 }

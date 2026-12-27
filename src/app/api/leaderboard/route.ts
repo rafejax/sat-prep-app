@@ -22,6 +22,8 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const period = searchParams.get("period") ?? "alltime";
   const mode   = searchParams.get("mode");
+  // When given, the response is that player's own rank and points instead of the list
+  const userId = searchParams.get("userId");
 
   if (supabase) {
     let query = supabase
@@ -49,11 +51,16 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const ranked = [...byKey.values()].sort((a, b) => b.score - a.score).slice(0, 50);
-    return NextResponse.json(ranked);
+    const sorted = [...byKey.entries()].sort((a, b) => b[1].score - a[1].score);
+    if (userId) {
+      const i = sorted.findIndex(([key]) => key === userId);
+      return NextResponse.json(i < 0 ? { rank: null, points: 0 } : { rank: i + 1, points: sorted[i][1].score });
+    }
+    return NextResponse.json(sorted.slice(0, 50).map(([, entry]) => entry));
   }
 
   // In-memory fallback (dev/no-Supabase)
+  if (userId) return NextResponse.json({ rank: null, points: 0 });
   let entries = [...memoryStore];
   if (mode)             entries = entries.filter((e) => e.mode === mode);
   if (period === "weekly") {

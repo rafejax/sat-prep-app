@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Sora } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "SATisfied SAT Prep",
@@ -32,12 +32,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sora.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-[#040410]" style={{ fontFamily: "var(--font-sora), sans-serif" }}>
+    <html lang="en" className={`${plex.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
         {children}
 
-        {/* Legal footer — shown on /terms and /privacy */}
-        <footer className="border-t border-blue-900/20 py-4 text-center text-xs text-slate-600">
+        {/* Legal footer */}
+        <footer className="px-4 py-4 text-center text-xs leading-6 text-slate-500">
           <span className="mr-3">© 2026 SATisfied</span>
           <a href="/profile"      className="mr-3 hover:text-blue-400 transition">Profile</a>
           <a href="/subscription" className="mr-3 hover:text-blue-400 transition">Subscription</a>

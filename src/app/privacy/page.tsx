@@ -4,23 +4,21 @@ export const metadata = { title: "Privacy Policy – SATisfied" };
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#040410] px-4 py-12 text-slate-300">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="mb-8 inline-block text-sm text-blue-400 hover:text-blue-300">
-          ← Back to SATisfied
-        </Link>
+    <div className="s-wrap min-h-screen" style={{ maxWidth: "42rem" }}>
+      <div>
+        <div className="s-bar"><Link href="/" className="s-back">‹ Home</Link></div>
 
-        <h1 className="mb-2 text-3xl font-black text-white">Privacy Policy</h1>
-        <p className="mb-8 text-sm text-slate-500">Effective date: June 14, 2026</p>
+        <h1 className="s-title">Privacy Policy</h1>
+        <p className="s-sub">Effective date: June 14, 2026</p>
 
-        <div className="space-y-6 text-sm leading-7">
+        <div className="s-legal">
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">1. Overview</h2>
+            <h2>1. Overview</h2>
             <p>SATisfied ("we," "us," or "our") is committed to protecting your privacy. This Privacy Policy explains what information we collect, how we use it, and your rights. This policy complies with the Florida Digital Bill of Rights (FDBR), the Children's Online Privacy Protection Act (COPPA), and other applicable U.S. privacy laws.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">2. Information We Collect</h2>
+            <h2>2. Information We Collect</h2>
             <ul className="list-disc space-y-2 pl-5">
               <li><strong className="text-white">Display Name / Username:</strong> When you submit a score or create an account, we store your chosen display name.</li>
               <li><strong className="text-white">Email Address:</strong> Required for account creation, authentication, billing, and account-related communications.</li>
@@ -32,7 +30,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">3. How We Use Your Information</h2>
+            <h2>3. How We Use Your Information</h2>
             <ul className="list-disc space-y-2 pl-5">
               <li>To provide access to the App and authenticate your account.</li>
               <li>To process and manage your subscription through Stripe.</li>
@@ -43,12 +41,12 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">4. Children's Privacy (COPPA)</h2>
-            <p>SATisfied is designed for students, including minors. We do not knowingly collect personal information from children under 13 without verified parental consent. If you are under 13, please have a parent or guardian create an account and manage your subscription on your behalf, or use the guest (no-account) mode. If we discover we have inadvertently collected personal data from a child under 13 without consent, we will delete it promptly. Parents may call or text us at <span className="text-blue-400">(424) 216-8055</span> to request deletion.</p>
+            <h2>4. Children's Privacy (COPPA)</h2>
+            <p>SATisfied is designed for students, including minors. We do not knowingly collect personal information from children under 13 without verified parental consent. If you are under 13, please have a parent or guardian create an account and manage your subscription on your behalf, or use the guest (no-account) mode. If we discover we have inadvertently collected personal data from a child under 13 without consent, we will delete it promptly. Parents may call or text us at <span>(424) 216-8055</span> to request deletion.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">5. Florida Digital Bill of Rights</h2>
+            <h2>5. Florida Digital Bill of Rights</h2>
             <p>If you are a Florida resident, you have the following rights under the FDBR:</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>The right to know what personal data we collect and how it is used.</li>
@@ -57,21 +55,21 @@ export default function PrivacyPage() {
               <li>The right to delete personal data we hold about you.</li>
               <li>The right to opt out of the sale or sharing of your personal data (we do not sell data).</li>
             </ul>
-            <p className="mt-2">To exercise any of these rights, call or text us at <span className="text-blue-400">(424) 216-8055</span>. We will respond within 45 days.</p>
+            <p className="mt-2">To exercise any of these rights, call or text us at <span>(424) 216-8055</span>. We will respond within 45 days.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">6. Stripe Payment Processing</h2>
-            <p>Subscription payments are handled by <strong className="text-white">Stripe, Inc.</strong> (stripe.com). When you subscribe, you are directed to a Stripe-hosted checkout page. Stripe collects and processes your payment information directly; we never see or store your card number, CVV, or billing address. We receive a Stripe customer ID and subscription status which we store to manage your account access. Stripe's privacy practices are governed by their own <a href="https://stripe.com/privacy" className="text-blue-400 hover:text-blue-300" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
+            <h2>6. Stripe Payment Processing</h2>
+            <p>Subscription payments are handled by <strong className="text-white">Stripe, Inc.</strong> (stripe.com). When you subscribe, you are directed to a Stripe-hosted checkout page. Stripe collects and processes your payment information directly; we never see or store your card number, CVV, or billing address. We receive a Stripe customer ID and subscription status which we store to manage your account access. Stripe's privacy practices are governed by their own <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">7. Data Retention</h2>
+            <h2>7. Data Retention</h2>
             <p>Leaderboard scores are retained indefinitely to support all-time rankings. Account and profile data is retained until you request deletion. Subscription status is retained while your account exists. In-browser localStorage data (game progress) persists until you clear your browser data or it is reset automatically at the start of a new day.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">8. Third-Party Services</h2>
+            <h2>8. Third-Party Services</h2>
             <ul className="list-disc space-y-1 pl-5">
               <li><strong className="text-white">Supabase</strong> (supabase.com) — database and authentication.</li>
               <li><strong className="text-white">Stripe, Inc.</strong> (stripe.com) — payment processing and subscription management.</li>
@@ -80,19 +78,19 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">9. Security</h2>
+            <h2>9. Security</h2>
             <p>We take reasonable technical and organizational measures to protect your data, including encrypted transmission (HTTPS), secure password hashing, and restricted access controls. Webhook communications from Stripe are verified using cryptographic signatures. No system is completely secure; we cannot guarantee absolute security.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">10. Changes to This Policy</h2>
+            <h2>10. Changes to This Policy</h2>
             <p>We may update this Privacy Policy from time to time. We will notify registered users by email and update the effective date above. Continued use of the App after changes constitutes acceptance of the revised policy.</p>
           </section>
 
           <section>
-            <h2 className="mb-2 text-lg font-bold text-white">11. Contact Us</h2>
+            <h2>11. Contact Us</h2>
             <p>For privacy questions, data requests, or concerns, call or text us at:<br />
-            <span className="text-blue-400">(424) 216-8055</span></p>
+            <span>(424) 216-8055</span></p>
           </section>
         </div>
       </div>

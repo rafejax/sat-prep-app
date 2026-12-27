@@ -49,177 +49,44 @@ export default function QuestionModal({ question, onClose }: Props) {
 
   const correct = selected === question.answer;
   const earned  = revealed ? (correct ? question.points : 0) : 0;
-  const isMath  = question.category === "Math";
 
-  const timerPct   = (timeLeft / 60) * 100;
-  const timerColor = timeLeft > 30 ? "#22c55e" : timeLeft > 15 ? "#f59e0b" : "#ef4444";
+  const timerColor = timeLeft > 30 ? "var(--green)" : timeLeft > 15 ? "var(--gold)" : "var(--red)";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4"
-      style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(4px)" }}
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div
-        className="relative w-full max-w-2xl rounded-2xl overflow-hidden my-auto"
-        style={{
-          background: "linear-gradient(160deg, #0d1628 0%, #070d1c 100%)",
-          border: "1px solid rgba(59,130,246,0.25)",
-          boxShadow: "0 24px 80px rgba(0,0,0,0.8), 0 0 0 1px rgba(59,130,246,0.1), inset 0 1px 0 rgba(255,255,255,0.04)",
-        }}
-      >
-        {/* Header */}
-        <div
-          className="flex items-center justify-between px-6 py-4"
-          style={{ borderBottom: "1px solid rgba(59,130,246,0.15)" }}
-        >
-          <div className="flex items-center gap-3">
-            <span
-              className="rounded-lg px-3 py-1.5 text-xs font-black uppercase tracking-widest"
-              style={{
-                background: isMath
-                  ? "linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)"
-                  : "linear-gradient(135deg, #4338ca 0%, #312e81 100%)",
-                color: isMath ? "#bfdbfe" : "#c7d2fe",
-                border: `1px solid ${isMath ? "rgba(59,130,246,0.4)" : "rgba(99,102,241,0.4)"}`,
-              }}
-            >
-              {question.category}
-            </span>
-            <span
-              className="text-lg font-black"
-              style={{ color: "#fbbf24", textShadow: "0 0 12px rgba(251,191,36,0.4)" }}
-            >
-              {question.points} pts
-            </span>
-          </div>
-
-          {/* Timer ring */}
-          <div className="relative h-14 w-14 shrink-0">
-            <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56">
-              <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(30,41,59,0.8)" strokeWidth="4" />
-              <circle
-                cx="28" cy="28" r="24"
-                fill="none"
-                stroke={timerColor}
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeDasharray={`${2 * Math.PI * 24}`}
-                strokeDashoffset={`${2 * Math.PI * 24 * (1 - timerPct / 100)}`}
-                style={{ transition: "stroke-dashoffset 1s linear, stroke 0.5s", filter: `drop-shadow(0 0 4px ${timerColor})` }}
-              />
-            </svg>
-            <span className="absolute inset-0 flex items-center justify-center text-sm font-black" style={{ color: timerColor }}>
-              {timeLeft}
-            </span>
-          </div>
+    <div className="s-overlay" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className="s-wrap" style={{ maxWidth: "34rem" }}>
+        <div className="flex items-center justify-between pb-3 pt-7 font-bold">
+          <span>
+            {question.category} <span style={{ color: "var(--gold)" }}>· {question.points} points</span>
+          </span>
+          <span className="text-3xl tabular-nums" style={{ color: timerColor }}>{timeLeft}</span>
+        </div>
+        <div className="s-timer">
+          <i style={{ width: `${(timeLeft / 60) * 100}%`, background: timerColor }} />
         </div>
 
-        {/* Question text */}
-        <div className="px-6 py-5">
-          <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-slate-100 font-medium">
-            {question.question}
-          </p>
-        </div>
+        <p className="mb-5 whitespace-pre-wrap text-[17px] leading-relaxed">{question.question}</p>
 
-        {/* Choices */}
-        <div className="grid grid-cols-1 gap-2.5 px-6 pb-5 sm:grid-cols-2">
-          {question.choices.map((choice, i) => {
-            const letter = ["A", "B", "C", "D"][i];
-            let style: React.CSSProperties = {
-              background: "rgba(15,23,42,0.8)",
-              border: "1px solid rgba(51,65,85,0.8)",
-            };
-            if (revealed) {
-              if (choice === question.answer) {
-                style = {
-                  background: "linear-gradient(135deg, rgba(21,128,61,0.6) 0%, rgba(20,83,45,0.6) 100%)",
-                  border: "1px solid rgba(34,197,94,0.5)",
-                };
-              } else if (choice === selected) {
-                style = {
-                  background: "linear-gradient(135deg, rgba(185,28,28,0.5) 0%, rgba(127,29,29,0.5) 100%)",
-                  border: "1px solid rgba(239,68,68,0.45)",
-                };
-              } else {
-                style = {
-                  background: "rgba(15,23,42,0.4)",
-                  border: "1px solid rgba(51,65,85,0.4)",
-                  opacity: 0.45,
-                };
-              }
-            }
-            return (
-              <button
-                key={choice}
-                disabled={locked}
-                onClick={() => submit(choice)}
-                className={`flex items-start gap-3 rounded-xl px-4 py-3.5 text-left text-sm transition-all duration-150 active:scale-[0.98] ${!locked ? "cursor-pointer" : "cursor-default"}`}
-                style={{ ...style }}
-              >
-                <span
-                  className="mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider"
-                  style={{
-                    background: revealed && choice === question.answer
-                      ? "rgba(34,197,94,0.3)"
-                      : "rgba(30,58,138,0.6)",
-                    color: revealed && choice === question.answer ? "#86efac" : "#93c5fd",
-                    border: "1px solid rgba(59,130,246,0.2)",
-                  }}
-                >
-                  {letter}
-                </span>
-                <span className="text-slate-200 leading-snug">{choice}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Explanation */}
-        {revealed && (
-          <div
-            className="mx-6 mb-5 rounded-xl p-4"
-            style={{
-              background: correct
-                ? "rgba(20,83,45,0.25)"
-                : selected
-                ? "rgba(127,29,29,0.2)"
-                : "rgba(120,53,15,0.2)",
-              border: `1px solid ${correct ? "rgba(34,197,94,0.25)" : selected ? "rgba(239,68,68,0.2)" : "rgba(245,158,11,0.2)"}`,
-            }}
-          >
-            <p
-              className="mb-2 text-xs font-black uppercase tracking-wider"
-              style={{ color: correct ? "#4ade80" : selected ? "#f87171" : "#fbbf24" }}
-            >
-              {correct ? "✓ Correct!" : selected ? "✗ Incorrect" : "⏱ Time's Up"}
-              {" · "}
-              {correct ? `+${question.points} pts` : "0 pts"}
-            </p>
-            <p className="text-sm leading-relaxed text-slate-300">{question.explanation}</p>
-            {!correct && (
-              <p className="mt-2 text-xs text-slate-400">
-                Correct answer:{" "}
-                <span className="font-semibold text-green-400">{question.answer}</span>
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Footer */}
-        {revealed && (
-          <div className="px-6 pb-5 pt-5" style={{ borderTop: "1px solid rgba(30,41,59,0.8)" }}>
-            <button
-              onClick={() => onClose(earned)}
-              className="w-full cursor-pointer rounded-xl py-3.5 font-black uppercase tracking-widest text-white transition-all duration-150 active:scale-95"
-              style={{
-                background: "linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)",
-                boxShadow: "0 4px 20px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.1)",
-              }}
-            >
-              Continue →
+        {question.choices.map((choice, i) => {
+          const state = !revealed ? "" : choice === question.answer ? "ok" : choice === selected ? "no" : "";
+          return (
+            <button key={choice} disabled={locked} onClick={() => submit(choice)} className={`s-choice ${state}`}>
+              <b>{["A", "B", "C", "D"][i]}</b>
+              <span>{choice}</span>
             </button>
-          </div>
+          );
+        })}
+
+        {revealed && (
+          <>
+            <div className="mt-4 border-t pt-4 text-sm leading-relaxed" style={{ borderColor: "var(--line)", color: "var(--soft)" }}>
+              <p className="mb-1 font-bold" style={{ color: correct ? "var(--green)" : selected ? "var(--red)" : "var(--gold)" }}>
+                {correct ? "Correct" : selected ? "Incorrect" : "Time's up"} · {correct ? `+${question.points}` : "0"} points
+              </p>
+              <p>{question.explanation}</p>
+            </div>
+            <button onClick={() => onClose(earned)} className="s-btn">Continue</button>
+          </>
         )}
       </div>
     </div>

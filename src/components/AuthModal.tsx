@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { signIn, signUp, forgotPassword, AuthUser } from "@/lib/auth";
+import Logo from "@/components/Logo";
 
 type Tab = "signin" | "signup";
 type Screen = "auth" | "forgot";
@@ -76,52 +77,22 @@ export default function AuthModal({ onSuccess, onGuest, onClose }: Props) {
 
   if (screen === "forgot") {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-        <div className="w-full max-w-sm rounded-2xl border-2 border-blue-700 bg-[#070714] p-6 shadow-2xl shadow-blue-900/50">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-lg font-black text-white">Reset Password</h2>
-            <button onClick={onClose} className="text-slate-500 hover:text-slate-300 text-xl leading-none">×</button>
+      <div className="s-overlay" role="dialog" aria-modal="true">
+        <div className="s-wrap">
+          <div className="s-bar">
+            <button onClick={() => { setScreen("auth"); setError(null); setResetSent(false); }} className="s-back">‹ Sign In</button>
           </div>
-
+          <h1 className="s-title">Reset password</h1>
           {resetSent ? (
-            <div className="space-y-4">
-              <div className="rounded-xl border border-green-700/40 bg-green-900/20 px-4 py-3 text-sm text-green-300">
-                Check your inbox for a password reset link. It may take a minute to arrive.
-              </div>
-              <button
-                onClick={() => { setScreen("auth"); setResetSent(false); }}
-                className="w-full rounded-xl border border-blue-800 py-2.5 text-sm font-semibold text-blue-400 transition hover:bg-blue-900/30"
-              >
-                Back to Sign In
-              </button>
-            </div>
+            <p className="s-message mt-4" style={{ borderColor: "var(--green)" }}>
+              Check your inbox for a password reset link. It may take a minute to arrive.
+            </p>
           ) : (
-            <form onSubmit={handleForgotPassword} className="flex flex-col gap-3">
-              <p className="text-sm text-slate-400">Enter your account email and we'll send you a link to reset your password.</p>
-              <input
-                type="email"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="rounded-xl border border-blue-700 bg-blue-950/50 px-4 py-2.5 text-sm text-white placeholder-blue-700 outline-none focus:border-blue-400"
-                required
-                autoFocus
-              />
-              {error && <p className="text-xs text-red-400">{error}</p>}
-              <button
-                type="submit"
-                disabled={loading}
-                className="rounded-xl bg-blue-600 py-2.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-blue-500 disabled:opacity-50"
-              >
-                {loading ? "Sending…" : "Send Reset Link"}
-              </button>
-              <button
-                type="button"
-                onClick={() => { setScreen("auth"); setError(null); }}
-                className="text-xs text-slate-500 hover:text-slate-300 transition"
-              >
-                ← Back to Sign In
-              </button>
+            <form onSubmit={handleForgotPassword}>
+              <p className="s-sub">We&apos;ll email you a link to set a new one.</p>
+              <input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} className="s-field" required autoFocus />
+              {error && <p className="s-note" style={{ color: "var(--red)" }}>{error}</p>}
+              <button type="submit" disabled={loading} className="s-btn">{loading ? "Sending…" : "Send Reset Link"}</button>
             </form>
           )}
         </div>
@@ -130,103 +101,50 @@ export default function AuthModal({ onSuccess, onGuest, onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-      <div className="w-full max-w-sm rounded-2xl border-2 border-blue-700 bg-[#070714] p-6 shadow-2xl shadow-blue-900/50">
-        <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-lg font-black text-white">
-            {tab === "signin" ? "Sign In" : "Create Account"}
-          </h2>
-          <button onClick={onClose} className="text-slate-500 hover:text-slate-300 text-xl leading-none">×</button>
+    <div className="s-overlay" role="dialog" aria-modal="true">
+      <div className="s-wrap">
+        <div className="s-bar">
+          <button onClick={onClose} className="s-back">‹ Back</button>
         </div>
-
-        <div className="mb-5 flex rounded-xl border border-blue-800 overflow-hidden">
+        <Logo />
+        <div className="s-seg mt-8">
           {(["signin", "signup"] as Tab[]).map((t) => (
-            <button
-              key={t}
-              onClick={() => { setTab(t); setError(null); setConfirmMsg(null); }}
-              className={`flex-1 py-2 text-sm font-bold transition ${tab === t ? "bg-blue-600 text-white" : "text-blue-400 hover:bg-blue-900/30"}`}
-            >
+            <button key={t} onClick={() => { setTab(t); setError(null); setConfirmMsg(null); }} className={tab === t ? "on" : ""}>
               {t === "signin" ? "Sign In" : "Sign Up"}
             </button>
           ))}
         </div>
 
-        {confirmMsg && (
-          <div className="mb-4 rounded-xl border border-green-700/40 bg-green-900/20 px-4 py-3 text-sm text-green-300">
-            {confirmMsg}
-          </div>
-        )}
+        {confirmMsg && <p className="s-message" style={{ borderColor: "var(--green)" }}>{confirmMsg}</p>}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        <form onSubmit={handleSubmit}>
           {tab === "signup" && (
-            <input
-              type="text"
-              placeholder="Display name (shown on leaderboard)"
-              maxLength={32}
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              className="rounded-xl border border-blue-700 bg-blue-950/50 px-4 py-2.5 text-sm text-white placeholder-blue-700 outline-none focus:border-blue-400"
-              required
-            />
+            <input type="text" placeholder="Display name (shown on leaderboard)" maxLength={32} value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="s-field" required />
           )}
-          <input
-            type="email"
-            placeholder="Email address"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="rounded-xl border border-blue-700 bg-blue-950/50 px-4 py-2.5 text-sm text-white placeholder-blue-700 outline-none focus:border-blue-400"
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password (min 8 characters)"
-            minLength={8}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="rounded-xl border border-blue-700 bg-blue-950/50 px-4 py-2.5 text-sm text-white placeholder-blue-700 outline-none focus:border-blue-400"
-            required
-          />
+          <input type="email" placeholder="Email address" value={email} onChange={(e) => setEmail(e.target.value)} className="s-field" required />
+          <input type="password" placeholder="Password (min 8 characters)" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className="s-field" required />
 
           {tab === "signin" && (
-            <button
-              type="button"
-              onClick={() => { setScreen("forgot"); setError(null); }}
-              className="self-end text-xs text-blue-500 hover:text-blue-300 transition"
-            >
-              Forgot password?
-            </button>
+            <p className="text-right">
+              <button type="button" onClick={() => { setScreen("forgot"); setError(null); }} className="cursor-pointer text-xs" style={{ color: "var(--sky)" }}>
+                Forgot password?
+              </button>
+            </p>
           )}
 
-          {error && <p className="text-xs text-red-400">{error}</p>}
+          {error && <p className="s-note" style={{ color: "var(--red)" }}>{error}</p>}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="rounded-xl bg-blue-600 py-2.5 text-sm font-black uppercase tracking-wider text-white transition hover:bg-blue-500 disabled:opacity-50"
-          >
+          <button type="submit" disabled={loading} className="s-btn">
             {loading ? "Please wait…" : tab === "signin" ? "Sign In" : "Create Account"}
           </button>
         </form>
 
-        <div className="mt-4 flex items-center gap-3">
-          <div className="flex-1 border-t border-blue-900" />
-          <span className="text-xs text-slate-500">or</span>
-          <div className="flex-1 border-t border-blue-900" />
-        </div>
+        <button onClick={onGuest} className="s-btn s-btn-line">Continue as Guest</button>
 
-        <button
-          onClick={onGuest}
-          className="mt-4 w-full rounded-xl border border-blue-800 py-2.5 text-sm font-semibold text-blue-400 transition hover:bg-blue-900/30"
-        >
-          Continue as Guest
-        </button>
-
-        <p className="mt-4 text-center text-xs text-slate-500">
+        <p className="s-note">
           By signing up you agree to our{" "}
-          <a href="/terms" target="_blank" className="text-blue-400 hover:underline">Terms</a>
-          {" "}and{" "}
-          <a href="/privacy" target="_blank" className="text-blue-400 hover:underline">Privacy Policy</a>.
-          {" "}Passwords are hashed and never stored in plain text.
+          <a href="/terms" target="_blank">Terms</a> and{" "}
+          <a href="/privacy" target="_blank">Privacy Policy</a>. Passwords are hashed and never stored in plain text.
         </p>
       </div>
     </div>
