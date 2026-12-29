@@ -126,10 +126,12 @@ function HomeSection({
 }
 
 // ── Game section ───────────────────────────────────────────────────────────────
-function GameSection({ mode, user, subscribed, onBack, onGoLeaderboard, onShowAuth }: {
+function GameSection({ mode, user, subscribed, trialUsed, paymentDue, onBack, onGoLeaderboard, onShowAuth }: {
   mode: "PSAT" | "SAT";
   user: AuthUser | null;
   subscribed: boolean;
+  trialUsed: boolean;
+  paymentDue: boolean;
   onBack: () => void;
   onGoLeaderboard: () => void;
   onShowAuth: () => void;
@@ -227,6 +229,17 @@ function GameSection({ mode, user, subscribed, onBack, onGoLeaderboard, onShowAu
     return <div className="s-spinner" />;
   }
 
+  if (!subscribed && paymentDue) {
+    return (
+      <div className="s-wrap text-center">
+        <div className="s-bar"><button onClick={onBack} className="s-back">‹ Home</button></div>
+        <h1 className="s-title">{mode} board</h1>
+        <p className="s-sub">Your subscription is not paid up. Fix your payment to keep playing.</p>
+        <a href="/subscription" className="s-btn s-btn-gold">Update payment method</a>
+      </div>
+    );
+  }
+
   if (!subscribed) {
     return (
       <div className="s-wrap text-center">
@@ -237,9 +250,9 @@ function GameSection({ mode, user, subscribed, onBack, onGoLeaderboard, onShowAu
           <strong style={{ fontSize: 52 }}>$1.99</strong>
           <small>per month</small>
         </div>
-        <p className="s-sub mt-4">7-day free trial · Cancel anytime</p>
+        <p className="s-sub mt-4">{trialUsed ? "Cancel anytime" : "7-day free trial · Cancel anytime"}</p>
         <button onClick={() => user ? window.location.assign("/subscription") : onShowAuth()} className="s-btn s-btn-gold">
-          {user ? "Start Free Trial" : "Sign In to Subscribe"}
+          {!user ? "Sign In to Subscribe" : trialUsed ? "Subscribe" : "Start Free Trial"}
         </button>
       </div>
     );
@@ -297,6 +310,8 @@ export default function App() {
   const [user,       setUser]       = useState<AuthUser | null>(null);
   const [subscribed, setSubscribed] = useState(false);
   const [showAuth,   setShowAuth]   = useState(false);
+  const [trialUsed,  setTrialUsed]  = useState(false);
+  const [paymentDue, setPaymentDue] = useState(false);
 
   async function checkAccess(u: AuthUser) {
     if (!supabase) { setSubscribed(true); return; }
@@ -306,6 +321,9 @@ export default function App() {
       .eq("id", u.id)
       .single();
     const st = data?.subscription_status;
+    // Any status other than "inactive" means this account has had a subscription before
+    setTrialUsed(!!st && st !== "inactive");
+    setPaymentDue(data?.free_access !== true && (st === "past_due" || st === "unpaid" || st === "paused"));
     setSubscribed(data?.free_access === true || st === "active" || st === "trialing");
   }
 
@@ -320,7 +338,7 @@ export default function App() {
     loadAuth();
     return onAuthChange(async (u) => {
       setUser(u);
-      if (!u) { setSubscribed(false); return; }
+      if (!u) { setSubscribed(false); setTrialUsed(false); setPaymentDue(false); return; }
       await checkAccess(u);
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -348,12 +366,12 @@ export default function App() {
           />
         )}
         {section === "psat" && (
-          <GameSection key="psat" mode="PSAT" user={user} subscribed={subscribed}
+          <GameSection key="psat" mode="PSAT" user={user} subscribed={subscribed} trialUsed={trialUsed} paymentDue={paymentDue}
             onBack={() => setSection("home")} onGoLeaderboard={() => setSection("leaderboard")}
             onShowAuth={() => setShowAuth(true)} />
         )}
         {section === "sat" && (
-          <GameSection key="sat" mode="SAT" user={user} subscribed={subscribed}
+          <GameSection key="sat" mode="SAT" user={user} subscribed={subscribed} trialUsed={trialUsed} paymentDue={paymentDue}
             onBack={() => setSection("home")} onGoLeaderboard={() => setSection("leaderboard")}
             onShowAuth={() => setShowAuth(true)} />
         )}

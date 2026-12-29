@@ -38,7 +38,7 @@ const FAQS: FAQItem[] = [
     q: "What does the subscription include?",
     a: (
       <>
-        A SATisfied subscription ($1.99/month) unlocks full access to both PSAT and SAT daily practice boards and the leaderboard. New subscribers get a <strong>7-day free trial</strong> — no charge until the trial ends. You can cancel anytime.
+        A SATisfied subscription ($1.99/month) lets you play both PSAT and SAT daily practice boards and appear on the leaderboard. Anyone can view the leaderboard. New subscribers get a <strong>7-day free trial</strong>, one per account — no charge until the trial ends. You can cancel anytime.
       </>
     ),
   },
@@ -47,7 +47,7 @@ const FAQS: FAQItem[] = [
     a: (
       <ol className="list-decimal space-y-1 pl-5">
         <li>Sign in to your account on SATisfied.</li>
-        <li>On the home screen, tap <strong>Manage plan</strong>, or go to <Link href="/subscription" className="text-blue-400 hover:text-blue-300 underline">satisfied.app/subscription</Link>.</li>
+        <li>On the home screen, tap <strong>Manage plan</strong>, or go to <Link href="/subscription" className="text-blue-400 hover:text-blue-300 underline">satisfiedsatprep.com/subscription</Link>.</li>
         <li>Click <strong>Manage Billing / Cancel</strong>. You will be redirected to the Stripe billing portal.</li>
         <li>In the portal, click <strong>Cancel plan</strong> and confirm.</li>
         <li>Your access continues until the end of the current billing period — you will not be charged again after canceling.</li>

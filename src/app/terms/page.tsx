@@ -9,7 +9,7 @@ export default function TermsPage() {
         <div className="s-bar"><Link href="/" className="s-back">‹ Home</Link></div>
 
         <h1 className="s-title">Terms of Use</h1>
-        <p className="s-sub">Effective date: December 27, 2026</p>
+        <p className="s-sub">Effective date: December 29, 2026</p>
 
         <div className="s-legal">
           <section>
@@ -34,7 +34,7 @@ export default function TermsPage() {
 
           <section>
             <h2>5. Subscription and Billing</h2>
-            <p>Access to SATisfied's full feature set — including PSAT/SAT daily boards and leaderboards — requires an active paid subscription at <strong className="text-white">$1.99 per month</strong>. New subscribers receive a <strong className="text-white">7-day free trial</strong>; no charge is made until the trial ends.</p>
+            <p>Playing the PSAT/SAT daily boards and appearing on the leaderboard requires an active subscription at <strong className="text-white">$1.99 per month</strong>. Players without a subscription can view the leaderboard. New subscribers receive a <strong className="text-white">7-day free trial</strong>; no charge is made until the trial ends. Each account is limited to one free trial; if you subscribe again, you are charged when you subscribe.</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               <li>Subscriptions renew automatically each billing period until canceled.</li>
               <li>You may cancel at any time through your subscription management page or the Stripe billing portal; access continues until the end of the current paid period.</li>

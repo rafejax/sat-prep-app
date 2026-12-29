@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getSession, authHeader, AuthUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 
-type SubStatus = "active" | "trialing" | "canceled" | "inactive" | null;
+type SubStatus = "active" | "trialing" | "past_due" | "unpaid" | "paused" | "canceled" | "inactive" | null;
 
 export default function SubscriptionPage() {
   const [user,        setUser]        = useState<AuthUser | null>(null);
@@ -75,9 +75,18 @@ export default function SubscriptionPage() {
 
   const isActive = freeAccess || status === "active" || status === "trialing";
 
+  // Each account gets one free trial
+  const trialUsed = !!status && status !== "inactive";
+
+  // A subscription is still open but not paid: fix the payment instead of subscribing again
+  const needsPayment = !freeAccess && (status === "past_due" || status === "unpaid" || status === "paused");
+
   const statusLabel: Record<NonNullable<SubStatus>, string> = {
     active:   "Active",
     trialing: "Free trial",
+    past_due: "Payment failed",
+    unpaid:   "Payment failed",
+    paused:   "Paused",
     canceled: "Canceled",
     inactive: "Inactive",
   };
@@ -89,6 +98,9 @@ export default function SubscriptionPage() {
       <p className="s-sub">Manage your SATisfied Premium plan</p>
 
       {message && <p className="s-message">{message}</p>}
+      {needsPayment && (
+        <p className="s-message">Your subscription is not paid up, so the boards are locked. Update your card or pay the open invoice on the billing page.</p>
+      )}
 
       {loading ? (
         <div className="s-spinner" />
@@ -100,44 +112,48 @@ export default function SubscriptionPage() {
       ) : (
         <>
           <section className="s-panel">
-            <h2>{isActive ? "SATisfied Premium" : "No active plan"}</h2>
+            <h2>{isActive ? "SATisfied Premium" : needsPayment ? "Payment needed" : "No active plan"}</h2>
             <div>
               <dl>
                 {(freeAccess || status) && (
                   <>
                     <dt>Status</dt>
-                    <dd style={{ color: "var(--gold)" }}>{freeAccess ? "Admin" : statusLabel[status!]}</dd>
+                    <dd style={{ color: "var(--gold)" }}>{freeAccess ? "Admin" : statusLabel[status!] ?? "Inactive"}</dd>
                   </>
                 )}
-                {endDate && !freeAccess && (
+                {endDate && !freeAccess && !needsPayment && (
                   <>
                     <dt>{status === "canceled" ? "Access until" : "Renews"}</dt>
                     <dd>{endDate}</dd>
                   </>
                 )}
-                {!isActive && (
+                {!isActive && !needsPayment && (
                   <>
                     <dt>Price</dt>
-                    <dd>$1.99 per month, after a 7-day free trial. Cancel anytime.</dd>
+                    <dd>{trialUsed ? "$1.99 per month. Cancel anytime." : "$1.99 per month, after a 7-day free trial. Cancel anytime."}</dd>
                   </>
                 )}
                 <dt>Includes</dt>
                 <dd>
                   PSAT and SAT daily boards<br />
-                  Weekly and all-time leaderboard<br />
+                  A place on the weekly and all-time leaderboards<br />
                   New questions every day
                 </dd>
               </dl>
             </div>
           </section>
 
-          {freeAccess ? null : isActive ? (
+          {freeAccess ? null : needsPayment ? (
+            <button onClick={handleManage} disabled={actionLoading} className="s-btn s-btn-gold">
+              {actionLoading ? "Loading…" : "Update payment method"}
+            </button>
+          ) : isActive ? (
             <button onClick={handleManage} disabled={actionLoading} className="s-btn s-btn-line">
               {actionLoading ? "Loading…" : "Manage Billing / Cancel"}
             </button>
           ) : (
             <button onClick={handleSubscribe} disabled={actionLoading} className="s-btn s-btn-gold">
-              {actionLoading ? "Loading…" : "Start 7-Day Free Trial"}
+              {actionLoading ? "Loading…" : trialUsed ? "Subscribe for $1.99/month" : "Start 7-Day Free Trial"}
             </button>
           )}
 

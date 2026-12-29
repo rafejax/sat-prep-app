@@ -59,6 +59,14 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  // One free trial per account: anyone who has had a subscription before is charged right away
+  const past = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100 });
+
+  // Never start a second subscription while one is still open, including one with a failed payment
+  if (past.data.some((s) => ["active", "trialing", "past_due", "unpaid", "paused"].includes(s.status))) {
+    return NextResponse.json({ error: "You already have a subscription. Refresh this page to manage it." }, { status: 409 });
+  }
+
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
     mode: "subscription",
@@ -66,7 +74,7 @@ export async function POST(req: NextRequest) {
     success_url: `${APP_URL}/subscription?success=true`,
     cancel_url:  `${APP_URL}/subscription?canceled=true`,
     allow_promotion_codes: true,
-    subscription_data: { trial_period_days: 7 },
+    subscription_data: past.data.length ? undefined : { trial_period_days: 7 },
   });
 
   return NextResponse.json({ url: session.url });
